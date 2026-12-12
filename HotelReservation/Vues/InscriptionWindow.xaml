@@ -1,0 +1,61 @@
+<Window x:Class="HotelReservation.Vues.InscriptionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Créer un compte client" Height="560" Width="480"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{StaticResource FondFenetre}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Bandeau -->
+        <Border Style="{StaticResource Bandeau}">
+            <StackPanel>
+                <TextBlock Text="Nouveau compte client" Style="{StaticResource TitreBandeau}"/>
+                <TextBlock Text="Les champs marqués d'une * sont obligatoires" Style="{StaticResource SousTitreBandeau}"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource Carte}" Margin="16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="135"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" Content="Nom * :"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtNom"/>
+                <Label Grid.Row="1" Content="Prénom * :"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtPrenom"/>
+                <Label Grid.Row="2" Content="Email * :"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtEmail"/>
+                <Label Grid.Row="3" Content="Téléphone :"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="txtTelephone"/>
+                <Label Grid.Row="4" Content="CIN :"/>
+                <TextBox Grid.Row="4" Grid.Column="1" x:Name="txtCin"/>
+                <Label Grid.Row="5" Content="Mot de passe * :"/>
+                <PasswordBox Grid.Row="5" Grid.Column="1" x:Name="txtMotDePasse"/>
+                <Label Grid.Row="6" Content="Confirmation * :"/>
+                <PasswordBox Grid.Row="6" Grid.Column="1" x:Name="txtConfirmation"/>
+
+                <StackPanel Grid.Row="7" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom" Margin="0,16,0,0">
+                    <Button Content="Annuler" IsCancel="True" Style="{StaticResource BoutonSecondaire}"/>
+                    <Button Content="Créer le compte" Click="btnCreer_Click" IsDefault="True" Style="{StaticResource BoutonPrincipal}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

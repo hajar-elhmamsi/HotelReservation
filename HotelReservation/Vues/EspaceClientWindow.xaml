@@ -1,0 +1,92 @@
+<Window x:Class="HotelReservation.Vues.EspaceClientWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hôtel - Espace client (front-office)" Height="780" Width="1200" MinHeight="650" MinWidth="1000"
+        WindowStartupLocation="CenterScreen" Loaded="Window_Loaded"
+        Background="{StaticResource FondFenetre}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="2*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Bandeau : nom de l'hôtel + bienvenue + déconnexion -->
+        <Border Style="{StaticResource Bandeau}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Déconnexion" Click="btnDeconnexion_Click"
+                        VerticalAlignment="Center" Style="{StaticResource BoutonSecondaire}"/>
+                <StackPanel>
+                    <TextBlock Text="HÔTEL EMSI  ·  ESPACE CLIENT" Style="{StaticResource SousTitreBandeau}" Margin="0,0,0,2"/>
+                    <TextBlock x:Name="txtBienvenue" Style="{StaticResource TitreBandeau}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- 1) Recherche de chambres libres -->
+        <Border Grid.Row="1" Style="{StaticResource BarreOutils}" Margin="16,12,16,4"
+                Background="{StaticResource FondDoux}" BorderBrush="{StaticResource Or}" Padding="12,8">
+            <StackPanel>
+                <TextBlock Text="Trouver une chambre" Style="{StaticResource TitreSection}" Margin="4,0,4,4"/>
+                <WrapPanel>
+                    <Label Content="Arrivée :"/>
+                    <DatePicker x:Name="dpArrivee" Width="130"/>
+                    <Label Content="Départ :"/>
+                    <DatePicker x:Name="dpDepart" Width="130"/>
+                    <Label Content="Personnes :"/>
+                    <TextBox x:Name="txtPersonnes" Width="45" Text="1"/>
+                    <Button Content="Rechercher les chambres disponibles" Click="btnRechercher_Click" Style="{StaticResource BoutonPrincipal}"/>
+                    <Label Content="Prix :" Margin="12,0,0,0"/>
+                    <RadioButton x:Name="rbPrixAsc" Content="croissant" GroupName="Prix" IsChecked="True" Checked="TriPrix_Checked"/>
+                    <RadioButton x:Name="rbPrixDesc" Content="décroissant" GroupName="Prix" Checked="TriPrix_Checked"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Chambres trouvées + détail -->
+        <Grid Grid.Row="2" Margin="10,0,10,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+            <DataGrid x:Name="dgChambres" SelectionChanged="dgChambres_SelectionChanged"
+                      AutoGeneratingColumn="dg_AutoGeneratingColumn"/>
+
+            <Border Grid.Column="1" Style="{StaticResource Carte}" Margin="6,4">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <Border CornerRadius="6" Height="150" Background="{StaticResource FondDoux}"
+                                BorderBrush="{StaticResource Bordure}" BorderThickness="1">
+                            <Grid ClipToBounds="True">
+                                <TextBlock Text="Sélectionnez une chambre" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="{StaticResource TexteGris}"/>
+                                <Image x:Name="imgChambre" Stretch="UniformToFill"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="txtDetail" TextWrapping="Wrap" Margin="4,10,4,4" Foreground="{StaticResource TexteFonce}" LineHeight="19"/>
+                        <TextBlock x:Name="txtPrix" FontFamily="Georgia" FontWeight="Bold" FontSize="17"
+                                   Foreground="{StaticResource BleuNuit}" Margin="4,4,4,8"/>
+                        <Button Content="Réserver cette chambre" Click="btnReserver_Click" Padding="14,9" FontSize="14"
+                                Style="{StaticResource BoutonPrincipal}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- 2) Mes réservations -->
+        <Border Grid.Row="3" Style="{StaticResource Carte}" Margin="16,6,16,14">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Content="Bon de réservation (PDF + QR Code)" Click="btnBon_Click"/>
+                        <Button Content="Recevoir la confirmation par email" Click="btnEmail_Click" Style="{StaticResource BoutonSecondaire}"/>
+                        <Button Content="Annuler la réservation" Click="btnAnnuler_Click" Style="{StaticResource BoutonDanger}"/>
+                    </StackPanel>
+                    <TextBlock Text="Mes réservations" Style="{StaticResource TitreSection}" VerticalAlignment="Center" Margin="4,0"/>
+                </DockPanel>
+                <DataGrid x:Name="dgMesReservations" AutoGeneratingColumn="dg_AutoGeneratingColumn" Margin="0,8,0,0"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

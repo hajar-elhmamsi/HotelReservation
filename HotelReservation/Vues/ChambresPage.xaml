@@ -1,0 +1,117 @@
+<UserControl x:Class="HotelReservation.Vues.ChambresPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="Page_Loaded"
+        Background="{StaticResource FondFenetre}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Bandeau (le titre change selon la recherche de disponibilité) -->
+        <Border Style="{StaticResource Bandeau}">
+            <StackPanel>
+                <TextBlock x:Name="txtTitre" Text="Chambres" Style="{StaticResource TitreBandeau}"/>
+                <TextBlock Text="Gestion des chambres, de leur état et de leur disponibilité" Style="{StaticResource SousTitreBandeau}"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="310"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Recherche, filtres et tri -->
+            <Border Style="{StaticResource BarreOutils}">
+                <WrapPanel>
+                    <TextBox x:Name="txtRecherche" Style="{StaticResource ChampRecherche}" Tag="Numéro, type..." TextChanged="Filtre_Changed"/>
+                    <Label Content="Type :"/>
+                    <ComboBox x:Name="cbFiltreType" Width="105" SelectionChanged="Filtre_Changed"/>
+                    <Label Content="Statut :"/>
+                    <ComboBox x:Name="cbFiltreStatut" Width="110" SelectionChanged="Filtre_Changed">
+                        <ComboBoxItem Content="Tous" IsSelected="True"/>
+                        <ComboBoxItem Content="Disponible"/>
+                        <ComboBoxItem Content="Maintenance"/>
+                        <ComboBoxItem Content="Hors service"/>
+                    </ComboBox>
+                    <Border Style="{StaticResource Separateur}"/>
+                    <Label Content="Trier par :"/>
+                    <ComboBox x:Name="cbTri" Width="95">
+                        <ComboBoxItem Content="Numéro" Tag="Numero" IsSelected="True"/>
+                        <ComboBoxItem Content="Étage" Tag="Etage"/>
+                        <ComboBoxItem Content="Prix" Tag="PrixNuit"/>
+                        <ComboBoxItem Content="Type" Tag="Type"/>
+                    </ComboBox>
+                    <RadioButton x:Name="rbAsc" Content="Asc." GroupName="Ordre" IsChecked="True"/>
+                    <RadioButton x:Name="rbDesc" Content="Desc." GroupName="Ordre"/>
+                    <Button Content="Trier" Click="btnTrier_Click"/>
+                </WrapPanel>
+            </Border>
+
+            <!-- Disponibilité sur une période (bordure dorée pour la mettre en avant) -->
+            <Border Grid.Row="1" Style="{StaticResource BarreOutils}" Background="{StaticResource FondDoux}" BorderBrush="{StaticResource Or}">
+                <WrapPanel>
+                    <Label Content="Disponibilité du"/>
+                    <DatePicker x:Name="dpDu" Width="125"/>
+                    <Label Content="au"/>
+                    <DatePicker x:Name="dpAu" Width="125"/>
+                    <Label Content="Personnes :"/>
+                    <TextBox x:Name="txtPersonnes" Width="45" Text="1"/>
+                    <Button Content="Chambres libres" Click="btnDisponibles_Click" Style="{StaticResource BoutonPrincipal}"/>
+                    <Button Content="Toutes les chambres" Click="btnToutes_Click" Style="{StaticResource BoutonSecondaire}"/>
+                </WrapPanel>
+            </Border>
+
+            <DataGrid Grid.Row="2" x:Name="dgListe" SelectionChanged="dgListe_SelectionChanged"
+                      AutoGeneratingColumn="dgListe_AutoGeneratingColumn"/>
+
+            <!-- Pagination + export -->
+            <DockPanel Grid.Row="3" Margin="2,2,2,0">
+                <Button DockPanel.Dock="Right" Content="Exporter (Excel / CSV)" Click="btnExporter_Click" Style="{StaticResource BoutonSecondaire}"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="◀ Précédent" Click="btnPrecedent_Click" Style="{StaticResource BoutonSecondaire}"/>
+                    <TextBlock x:Name="txtPage" VerticalAlignment="Center" Margin="10,0" Foreground="{StaticResource TexteGris}"/>
+                    <Button Content="Suivant ▶" Click="btnSuivant_Click" Style="{StaticResource BoutonSecondaire}"/>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Formulaire -->
+            <Border Grid.Column="1" Grid.RowSpan="4" Style="{StaticResource Carte}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Fiche chambre" Style="{StaticResource TitreSection}"/>
+                        <Border Style="{StaticResource LigneOr}"/>
+                        <Label Content="Numéro * :"/>
+                        <TextBox x:Name="txtNumero"/>
+                        <Label Content="Étage * :"/>
+                        <TextBox x:Name="txtEtage"/>
+                        <Label Content="Type * :"/>
+                        <ComboBox x:Name="cbType"/>
+                        <Label Content="Statut * :"/>
+                        <ComboBox x:Name="cbStatut">
+                            <ComboBoxItem Content="Disponible" IsSelected="True"/>
+                            <ComboBoxItem Content="Maintenance"/>
+                            <ComboBoxItem Content="Hors service"/>
+                        </ComboBox>
+                        <UniformGrid Columns="2" Margin="0,12,0,0">
+                            <Button Content="Ajouter" Click="btnAjouter_Click" Style="{StaticResource BoutonPrincipal}"/>
+                            <Button Content="Modifier" Click="btnModifier_Click"/>
+                            <Button Content="Supprimer" Click="btnSupprimer_Click" Style="{StaticResource BoutonDanger}"/>
+                            <Button Content="Vider" Click="btnVider_Click" Style="{StaticResource BoutonSecondaire}"/>
+                        </UniformGrid>
+                        <TextBlock Style="{StaticResource TexteAide}"
+                                   Text="Statut = état de la chambre (une chambre en maintenance n'est pas proposée à la réservation). Occupation = la chambre est-elle occupée aujourd'hui."/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

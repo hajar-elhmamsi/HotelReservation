@@ -1,0 +1,137 @@
+<UserControl x:Class="HotelReservation.Vues.ReservationsPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="Page_Loaded"
+        Background="{StaticResource FondFenetre}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Bandeau -->
+        <Border Style="{StaticResource Bandeau}">
+            <StackPanel>
+                <TextBlock Text="Réservations" Style="{StaticResource TitreBandeau}"/>
+                <TextBlock Text="Créer, suivre et modifier les séjours des clients" Style="{StaticResource SousTitreBandeau}"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="350"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Recherche, filtres et tri -->
+            <Border Style="{StaticResource BarreOutils}">
+                <StackPanel>
+                    <WrapPanel>
+                        <TextBox x:Name="txtRecherche" Style="{StaticResource ChampRecherche}" Tag="Code, client, chambre..." TextChanged="Filtre_Changed"/>
+                        <Label Content="Statut :"/>
+                        <ComboBox x:Name="cbFiltreStatut" Width="110" SelectionChanged="Filtre_Changed">
+                            <ComboBoxItem Content="Tous" IsSelected="True"/>
+                            <ComboBoxItem Content="En attente"/>
+                            <ComboBoxItem Content="Confirmée"/>
+                            <ComboBoxItem Content="Annulée"/>
+                            <ComboBoxItem Content="Terminée"/>
+                        </ComboBox>
+                        <Label Content="Arrivée du"/>
+                        <DatePicker x:Name="dpFiltreDu" Width="125" SelectedDateChanged="Filtre_Changed"/>
+                        <Label Content="au"/>
+                        <DatePicker x:Name="dpFiltreAu" Width="125" SelectedDateChanged="Filtre_Changed"/>
+                    </WrapPanel>
+                    <WrapPanel>
+                        <Label Content="Trier par :"/>
+                        <ComboBox x:Name="cbTri" Width="125">
+                            <ComboBoxItem Content="Date d'arrivée" Tag="DateArrivee" IsSelected="True"/>
+                            <ComboBoxItem Content="Montant" Tag="Montant"/>
+                            <ComboBoxItem Content="Client" Tag="Client"/>
+                            <ComboBoxItem Content="Code" Tag="Code"/>
+                            <ComboBoxItem Content="Reste à payer" Tag="Reste"/>
+                        </ComboBox>
+                        <RadioButton x:Name="rbAsc" Content="Ascendant" GroupName="Ordre" IsChecked="True"/>
+                        <RadioButton x:Name="rbDesc" Content="Descendant" GroupName="Ordre"/>
+                        <Button Content="Trier" Click="btnTrier_Click"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <DataGrid Grid.Row="1" x:Name="dgListe" SelectionChanged="dgListe_SelectionChanged"
+                      AutoGeneratingColumn="dgListe_AutoGeneratingColumn"/>
+
+            <!-- Pagination + export -->
+            <DockPanel Grid.Row="2" Margin="2,2,2,0">
+                <Button DockPanel.Dock="Right" Content="Exporter (Excel / CSV)" Click="btnExporter_Click" Style="{StaticResource BoutonSecondaire}"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="◀ Précédent" Click="btnPrecedent_Click" Style="{StaticResource BoutonSecondaire}"/>
+                    <TextBlock x:Name="txtPage" VerticalAlignment="Center" Margin="10,0" Foreground="{StaticResource TexteGris}"/>
+                    <Button Content="Suivant ▶" Click="btnSuivant_Click" Style="{StaticResource BoutonSecondaire}"/>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Formulaire -->
+            <Border Grid.Column="1" Grid.RowSpan="3" Style="{StaticResource Carte}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Fiche réservation" Style="{StaticResource TitreSection}"/>
+                        <Border Style="{StaticResource LigneOr}"/>
+                        <Label Content="Client * :"/>
+                        <ComboBox x:Name="cbClient"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <Label Content="Arrivée * :"/>
+                                <DatePicker x:Name="dpArrivee"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <Label Content="Départ * :"/>
+                                <DatePicker x:Name="dpDepart"/>
+                            </StackPanel>
+                        </Grid>
+                        <Label Content="Nombre de personnes * :"/>
+                        <TextBox x:Name="txtPersonnes" Text="1"/>
+                        <Button Content="Chercher les chambres libres" Click="btnChercherChambres_Click" Style="{StaticResource BoutonSecondaire}"/>
+                        <Label Content="Chambre * :"/>
+                        <ComboBox x:Name="cbChambre" SelectionChanged="cbChambre_SelectionChanged"/>
+                        <Label Content="Statut * :"/>
+                        <ComboBox x:Name="cbStatut">
+                            <ComboBoxItem Content="En attente" IsSelected="True"/>
+                            <ComboBoxItem Content="Confirmée"/>
+                            <ComboBoxItem Content="Annulée"/>
+                            <ComboBoxItem Content="Terminée"/>
+                        </ComboBox>
+
+                        <!-- Montant calculé -->
+                        <Border Background="{StaticResource FondDoux}" BorderBrush="{StaticResource Or}" BorderThickness="1"
+                                CornerRadius="6" Padding="10,8" Margin="4,10,4,4">
+                            <TextBlock x:Name="txtMontant" FontWeight="Bold" FontSize="14" Foreground="{StaticResource BleuNuit}" Text="Montant : -"/>
+                        </Border>
+
+                        <UniformGrid Columns="2" Margin="0,8,0,0">
+                            <Button Content="Ajouter" Click="btnAjouter_Click" Style="{StaticResource BoutonPrincipal}"/>
+                            <Button Content="Modifier" Click="btnModifier_Click"/>
+                            <Button Content="Supprimer" Click="btnSupprimer_Click" Style="{StaticResource BoutonDanger}"/>
+                            <Button Content="Vider" Click="btnVider_Click" Style="{StaticResource BoutonSecondaire}"/>
+                        </UniformGrid>
+
+                        <TextBlock Text="Réservation sélectionnée" Style="{StaticResource TitreSection}" Margin="4,16,4,2"/>
+                        <Border Style="{StaticResource LigneOr}"/>
+                        <UniformGrid Columns="2">
+                            <Button Content="Bon PDF + QR Code" Click="btnBon_Click"/>
+                            <Button Content="Envoyer email" Click="btnEmail_Click"/>
+                        </UniformGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
